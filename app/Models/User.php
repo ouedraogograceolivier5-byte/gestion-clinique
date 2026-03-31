@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -45,5 +46,26 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    //Methodes utilitaires pour les rôles
+    public function isAdministrateur(): bool
+    {
+        return $this->role === 'administrateur';
+    }
+
+    public function isMedecin(): bool
+    {
+        return $this->role === 'medecin';
+    }
+
+    public function isPatient(): bool
+    {
+        return $this->role === 'patient';
+    }
+
+    public function isSecretaire(): bool
+    {
+        return $this->role === 'secretaire';
     }
 }

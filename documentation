@@ -1,0 +1,40 @@
+#Etude sur les differents fichiers
+
+#doc----------resources/views/dashboard.blade.php
+A qui est dédié cette espace?
+
+#Question: Generales
+Où puis-je placer les pages html?
+
+Comment les adapter facilement et efficacement aux besoins?
+
+Que faire pour garder un projet facile à maintenir?
+
+Comment se comporte les caches des pages? :: pourquoi une grande viariation des pages n'est pas en temps réel?
+
+#Comment nettoyer le cache?
+php artisan optimize:clear #nettoyage global
+
+ou
+#Manuellement
+
+# Cache de l'application
+php artisan cache:clear
+
+# Cache des routes
+php artisan route:clear
+
+# Cache de la configuration
+php artisan config:clear
+
+# Cache des vues (templates Blade compilés) ← souvent la cause du problème
+php artisan view:clear
+
+# Cache des événements
+php artisan event:clear
+
+#Creation d'un nouveau champ dans users
+php artisan make:migration add_role_to_users_table --table=users
+
+#Creation de middleware
+php artisan make:middleware IsAdministrateur
